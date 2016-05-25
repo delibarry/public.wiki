@@ -19,13 +19,18 @@ Položka | Typ | Popis
 
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
- **from**          | _string_ | Odesílatel - kód země podle ISO 3166-1 alpha-2         
- **to**            | _string_ | Příjemce - kód země podle ISO 3166-1 alpha-2       
+ **from**          | _string_ | Odesílatel - kód země podle [ISO 3166-1 alpha-2](https://cs.wikipedia.org/wiki/ISO_3166-1)         
+ **to**            | _string_ | Příjemce - kód země podle [ISO 3166-1 alpha-2](https://cs.wikipedia.org/wiki/ISO_3166-1)
  **pickup_date**   | _string_ | Preferované datum vyzvednutí (formát YYYY-MM-DD)          
- **currency**      | _string_ | Použitá měna (CZK)
- **insurance**     | _integer_ | Nastavení pojištění 
- cod | _string_ | Nastavení dobírky *
+ **currency**      | _string_ | Kód použité měny podle [ISO 4217](https://cs.wikipedia.org/wiki/ISO_4217)
+ **insurance**     | _integer_ | Nastavení pojištění*
+ cod | _string_ | Nastavení dobírky*
  package | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
+
+_Poznámka_:  
+**Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_** a **_GLS CZ_**    
+**Nastavení pojištění** - Hodnoty: **`0`**-nezahrnovat pojištění, **`1`**-zahrnout pojištění, výchozí:**`1`**  
+
 
 > ### Package - parametry položek
 > Položky jsou uváděny jako asociativní pole obsahující rozměry balíku a jeho hmotnost.
@@ -45,12 +50,13 @@ _**Příklad volání:**_
 curl -v –X POST https://www.delibarry.com/api/getrate \
 -H "Content-Type:application/json" \
 -d '{
-  "key" : as65d4gfsdf654gd6sf54g6sdf5,
+  "key" : "[YOUR API KEY]",
   "from" : "CZ",
   "to" : "CZ",
   "currency" : "CZK",
   "shipment_value" : 3400,
   "insurance" : 1,
+  "cod" : 150
   "pickup_date": "2016-05-30",
   "package" : [
     {
@@ -131,5 +137,3 @@ _**Příklad návratových hodnot:**_
   }
 }
 ```
-
-
