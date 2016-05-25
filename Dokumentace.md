@@ -64,7 +64,24 @@ curl -v –X POST https://www.delibarry.com/api/getrate \
 ```
 
 #### Návratové hodnoty
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **operators**          | _array_ | Přehled dostupných operátorů pro zadané parametry zásilky (viz níže)
+ **balance**            | _array_ | Aktuální stav kreditu uživatele (viz níže)
 
+> #### Operators - parametry
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **id**          | _integer_ | ID přepravce
+ **name**            | _string_ | Název přepravce
+ **pickup_time_real**            | _string_ | Datum vyzvednutí podle požadavku uživatele
+ **pickup_time_first_available** | _string_ | Nejbližší možné datum vyzvednutí
+ **delivery_time**            | _string_ | Předpokládané datum doručení 
+ **currency**            | _string_ | Použitá měna
+ total_amount            | _number_ | Celková cena přepravy
+ price_from          | _number_ | Nejnižší cena v případě, kdy přepravce vyžaduje přesnější parametry zásilky  (upřesnění požadavků se nachází v parametru error)
+ error    | _string_ | Chybové hlášky
 
 ***
 _**Příklad návratových hodnot:**_
