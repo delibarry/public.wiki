@@ -25,7 +25,7 @@ Položka | Typ | Popis
  **currency**      | _string_ | Kód použité měny podle [ISO 4217](https://cs.wikipedia.org/wiki/ISO_4217)
  **insurance**     | _integer_ | Nastavení pojištění*
  cod | _string_ | Nastavení dobírky*
- package | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
+ **package** | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
 
 _Poznámka_:  
 **Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_** a **_GLS CZ_**    
@@ -137,3 +137,17 @@ _**Příklad návratových hodnot:**_
   }
 }
 ```
+***
+
+### `POST` https://www.delibarry.com/api/createshipment
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **operator_code** | _integer_ | ID požadovaného operátora
+ **pickup_address_id** | _array_ | ID adresy odesílatele / svozového místa
+ **recipient**          | _array_ | Příjemce - adresa (viz níže)
+ **discount**          | _string_ | Kód slevového voucheru
+ **pickup_date**          | _string_ | Preferované datum vyzvednutí, pokud není nastaveno, použije se nejbližší možné datum
+ **timezone**          | _string_ | Odesílatel - kód země podle [ISO 3166-1 alpha-2]
+ **documents**          | _integer_ | Zásilka obsahuje pouze dokumenty (**`0`**-NE, **`1`**-ANO), výchozí:**`1`**
+ **cod**          | _array_ | Nastavení dobírky
