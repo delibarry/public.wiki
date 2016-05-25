@@ -146,8 +146,130 @@ _**Příklad návratových hodnot:**_
  **operator_code** | _integer_ | ID požadovaného operátora
  **pickup_address_id** | _array_ | ID adresy odesílatele / svozového místa
  **recipient**          | _array_ | Příjemce - adresa (viz níže)
- **discount**          | _string_ | Kód slevového voucheru
- **pickup_date**          | _string_ | Preferované datum vyzvednutí, pokud není nastaveno, použije se nejbližší možné datum
- **timezone**          | _string_ | Odesílatel - kód země podle [ISO 3166-1 alpha-2]
- **documents**          | _integer_ | Zásilka obsahuje pouze dokumenty (**`0`**-NE, **`1`**-ANO), výchozí:**`1`**
- **cod**          | _array_ | Nastavení dobírky
+ **currency**          | _string_ | Kód měny
+ discount         | _string_ | Kód slevového voucheru
+ pickup_date          | _string_ | Preferované datum vyzvednutí, pokud není nastaveno, použije se nejbližší možné datum
+ timezone          | _string_ | Časová zóna
+ documents          | _integer_ | Zásilka obsahuje pouze dokumenty (**`0`**-NE, **`1`**-ANO), výchozí hodnota:**`0`**
+ cod          | _number_ | Hodnota dobírky*
+ insurance          | _integer_ | Nastavení pojištění*
+ shipment_value          | _array_ | Hodnota zásilky
+ **package** | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
+
+_Poznámka_:  
+**Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_** a **_GLS CZ_**    
+**Nastavení pojištění** - Hodnoty: **`0`**-nezahrnovat pojištění, **`1`**-zahrnout pojištění, výchozí:**`1`**  
+
+> ### Recipient - parametry adresy příjemce
+> Položky jsou uváděny jako asociativní pole definující příjemce a jeho adresu
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **firstname**          | _string_ | Jméno
+ **lastname**          | _string_ | Příjmení
+ **address**          | _string_ | Adresa a číslo popisné
+ **city**          | _string_ | Město
+ **postalcode**          | _string_ | Poštovní směrovací číslo
+ **country**          | _string_ | Země - kód země podle [ISO 3166-1 alpha-2]
+ **phone_prefix**          | _string_ | Telefonní předčíslí země/státu
+ **phone**          | _string_ | Telefonní číslo
+ **email**          | _string_ | E-mail
+
+> ### Package - parametry položek zásilky
+> Položky jsou uváděny jako asociativní pole obsahující rozměry balíku, jeho hmotnost, obsah a hodnotu.
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **weight**          | _number_ | hmotnost balíku v kg
+ content          | _string_ | popis položky
+ value          | _number_ | hodnota položky*
+ size1          | _number_ | délka balíku v cm*
+ size2          | _number_ | šířka balíku v cm*
+ size3          | _number_ | výška balíku v cm*
+ _Poznámka 1:_ Nutnost uvádět rozměry balíku pro přesný výpočet ceny se liší podle jednotlivých operátorů.  
+ _Poznámka 2:_ Lze uvést celkovou cenu zásilky pouze v parametru shipment_value.
+
+***
+_**Příklad volání:**_
+
+```
+curl -v –X POST https://www.delibarry.com/api/createshipment \
+-H "Content-Type:application/json" \
+-d '{
+  "key" : "[YOUR API KEY]",
+  "pickup_address_id" : 3,
+  "recipient":{
+    "firstname": "Jan",
+    "lastname": "Novák",
+    "address": "Dělnická 12",
+    "city": "Praha 7",
+    "country": "170 00",
+    "phone_prefix": "+420",
+    "phone": "123 456 789",
+    "email": "jan.novak@testmail.com",
+   },
+  "currency" : "CZK",
+  "insurance" : 1,
+  "cod" : 150
+  "pickup_date": "2016-05-30",
+  "package" : [
+    {
+      "weight": 2, 
+      "size1": 30, 
+      "size2":20, 
+      "size3":30,
+      "content": "Toner do tiskarny",
+      "value" : 1200
+    }
+  ]
+}'
+```
+#### Návratové hodnoty
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **responseCode**          | _integer_ | Kód stavu požadavku
+ **message**          | _string_ | Zpráva o úspěšnosti
+ **trackingNumber**   | _integer_ | Číslo objednávky
+
+***
+_**Příklad návratových hodnot:**_
+```json
+{
+ "responseCode" : 1,
+ "message" : "shipment created",
+ "trackingNumber" : "312258"
+}
+```
+***
+
+### `GET` https://www.delibarry.com/api/getlabels
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **token**          | _string_ | Unikátní token objednávky
+
+***
+_**Příklad volání:**_
+
+```
+curl -v –X GET https://www.delibarry.com/api/getLabels?token=6t2h4ad6h1dt6shd1g5d2s3
+```
+
+#### Návratové hodnoty
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **url**          | _string_ | URL pro stažení štítku/štítků ve formátu PDF nebo ZIP
+
+***
+_**Příklad návratových hodnot:**_
+```json
+{
+ "url" : "https://www.delibarry.com/labels/intime_as654dfsd456f4s.pdf"
+}
+```
+```json
+{
+ "url" : "https://www.delibarry.com/labels/labels_as654dfsd456f4s.zip"
+}
+```
+
