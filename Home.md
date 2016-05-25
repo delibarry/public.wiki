@@ -1,1 +1,0 @@
-# Delibarry - veřejná API
