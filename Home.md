@@ -1,1 +1,1 @@
-Welcome to the public wiki!
+Delibarry - veřejná API
