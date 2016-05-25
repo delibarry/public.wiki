@@ -93,7 +93,7 @@ curl -v –X POST https://www.delibarry.com/api/getrate \
 
 ***
 _**Příklad návratových hodnot:**_
-```
+```json
 {
   "operators": [
     {
