@@ -83,6 +83,14 @@ curl -v –X POST https://www.delibarry.com/api/getrate \
  price_from          | _number_ | Nejnižší cena v případě, kdy přepravce vyžaduje přesnější parametry zásilky  (upřesnění požadavků se nachází v parametru error)
  error    | _string_ | Chybové hlášky
 
+> #### Balance - parametry
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **amount**          | _number_ | Hodnota zbývajícího kreditu
+ **currency**          | _string_ | Měna kreditu
+
+
 ***
 _**Příklad návratových hodnot:**_
 ```
