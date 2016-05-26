@@ -232,6 +232,7 @@ curl -v –X POST https://www.delibarry.com/api/createshipment \
  **responseCode**          | _integer_ | Kód stavu požadavku
  **message**          | _string_ | Zpráva o úspěšnosti
  **trackingNumber**   | _integer_ | Číslo objednávky
+ **token**   | _string_ | Unikátní token objednávky
 
 ***
 _**Příklad návratových hodnot:**_
