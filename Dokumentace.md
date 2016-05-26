@@ -16,6 +16,7 @@ Položka | Typ | Popis
 
 
 ### `POST` https://www.delibarry.com/api/getrate
+ Metoda: **GetRate** - získání ceny a data dodání zásilky jednotlivých přepravců dle nastavených parametrů
 
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
@@ -41,7 +42,7 @@ _Poznámka_:
  size1          | _number_ | délka balíku v cm
  size2          | _number_ | šířka balíku v cm
  size3          | _number_ | výška balíku v cm
- _Poznámka:_ Nutnost uvádět rozměry balíku pro přesný výpočet ceny se liší podle jednotlivých operátorů.
+ _Poznámka:_ Nutnost uvádět rozměry balíku pro přesný výpočet ceny se liší podle jednotlivých přepravců.
 
 ***
 _**Příklad volání:**_
@@ -140,6 +141,7 @@ _**Příklad návratových hodnot:**_
 ***
 
 ### `POST` https://www.delibarry.com/api/createshipment
+ Metoda: **CreateShipment** - vytvoření objednávky pro konkrétního přepravce a zásilku
 
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
@@ -243,6 +245,8 @@ _**Příklad návratových hodnot:**_
 ***
 
 ### `GET` https://www.delibarry.com/api/getlabels
+ Metoda: **GetLabels** - vrací URL adresu pro stažení štítků k odpovídající zásilce
+
 
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
@@ -272,4 +276,3 @@ _**Příklad návratových hodnot:**_
  "url" : "https://www.delibarry.com/labels/labels_as654dfsd456f4s.zip"
 }
 ```
-
