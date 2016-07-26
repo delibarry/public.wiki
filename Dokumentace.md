@@ -25,7 +25,7 @@ Položka | Typ | Popis
  **pickup_date**   | _string_ | Preferované datum vyzvednutí (formát YYYY-MM-DD)          
  **currency**      | _string_ | Kód použité měny podle [ISO 4217](https://cs.wikipedia.org/wiki/ISO_4217)
  **insurance**     | _integer_ | Nastavení pojištění*
- cod | _string_ | Nastavení dobírky*
+ cod | _string_ | Nastavení dobírky* - částka dobírky ve vybrané měně
  **package** | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
 
 _Poznámka_:  
