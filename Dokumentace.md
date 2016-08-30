@@ -154,6 +154,7 @@ _**Příklad návratových hodnot:**_
  timezone          | _string_ | Časová zóna
  documents          | _integer_ | Zásilka obsahuje pouze dokumenty (**`0`**-NE, **`1`**-ANO), výchozí hodnota:**`0`**
  cod          | _number_ | Hodnota dobírky*
+ customer_reference          | _integer_ | Zákazníkův identifikátor zásilky, který slouží současně jako variabilní symbol při vyplácení dobírek*
  insurance          | _integer_ | Nastavení pojištění*
  shipment_value          | _array_ | Hodnota zásilky
  **package** | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
