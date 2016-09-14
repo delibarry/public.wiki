@@ -278,3 +278,107 @@ _**Příklad návratových hodnot:**_
  "url" : "https://www.delibarry.com/labels/labels_as654dfsd456f4s.zip"
 }
 ```
+
+
+### `GET` https://www.delibarry.com/api/tracking
+ Metoda: **Tracking** - vrací informace o sledování zásilky
+
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **token**          | _string_ | Unikátní token objednávky
+
+***
+_**Příklad volání:**_
+
+```
+curl -v –X GET https://www.delibarry.com/api/tracking?token=6t2h4ad6h1dt6shd1g5d2s3
+```
+
+#### Návratové hodnoty
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **state**          | _string_ | stav objednávky
+ **result**          | _array_ | informace o sledování zásilky
+ **code**          | _string_ | interní kód aktuálního stavu
+ **name**          | _string_ | popis kontrolního bodu
+ **date**          | _string_ | den zápisu kontrolního bodu
+ **time**          | _text_ | čas zápisu kontrolního bodu
+
+
+***
+_**Příklad návratových hodnot:**_
+```json
+  
+{
+    "state": "delivered",
+    "result": [
+        {
+            "code": "PU",
+            "name": "Prague - Shipment Collected From Customer",
+            "date": "Mon 06.06.2016",
+            "time": "14:09"
+        },
+        {
+            "code": "DH",
+            "name": "Prague - Shipment Received At Tnt Location",
+            "date": "Mon 06.06.2016",
+            "time": "16:54"
+        },
+        {
+            "code": "CI",
+            "name": "Prague - Shipment Received At Origin Depot.",
+            "date": "Mon 06.06.2016",
+            "time": "17:02"
+        },
+        {
+            "code": "TR",
+            "name": "Prague - Shipment In Transit.",
+            "date": "Mon 06.06.2016",
+            "time": "17:04"
+        },
+        {
+            "code": "OS",
+            "name": "Prague - Shipment In Transit.",
+            "date": "Mon 06.06.2016",
+            "time": "22:16"
+        },
+        {
+            "code": "TR",
+            "name": "Nuernberg Hub - Shipment In Transit.",
+            "date": "Tue 07.06.2016",
+            "time": "07:28"
+        },
+        {
+            "code": "AS",
+            "name": "Northampton Hub - Shipment Received At Transit Point.",
+            "date": "Wed 08.06.2016",
+            "time": "17:35"
+        },
+        {
+            "code": "TR",
+            "name": "Northampton Hub - Shipment In Transit.",
+            "date": "Wed 08.06.2016",
+            "time": "17:49"
+        },
+        {
+            "code": "IR",
+            "name": "Worcester - Shipment Received At Tnt Location",
+            "date": "Thu 09.06.2016",
+            "time": "00:53"
+        },
+        {
+            "code": "OD",
+            "name": "Worcester - Out For Delivery.",
+            "date": "Thu 09.06.2016",
+            "time": "07:09"
+        },
+        {
+            "code": "OK",
+            "name": "Worcester - Shipment Delivered In Good Condition. <strong>Signed by: jan novak<\/strong>",
+            "date": "Thu 09.06.2016",
+            "time": "08:00"
+        }
+    ]
+}
+```
