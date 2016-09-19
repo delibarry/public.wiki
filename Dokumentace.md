@@ -51,22 +51,15 @@ _**Příklad volání:**_
 curl -v –X POST https://www.delibarry.com/api/getrate \
 -H "Content-Type:application/json" \
 -d '{
-  "key" : "[YOUR API KEY]",
-  "from" : "CZ",
-  "to" : "CZ",
-  "currency" : "CZK",
-  "shipment_value" : 3400,
-  "insurance" : 1,
-  "cod" : 150
-  "pickup_date": "2016-05-30",
-  "package" : [
-    {
-      "weight": 2, 
-      "size1": 30, 
-      "size2":20, 
-      "size3":30
-    }
-  ]
+	"key" : "[your API key]",
+	"from" : "CZ",
+	"to" : "CZ",
+	"currency" : "CZK",
+	"shipment_value" : 3400,
+	"insurance" : 1,
+	"cod" : 150,
+	"pickup_date": "2016-09-30",
+	"package": [{"weight": 2, "size1": 30, "size2":20, "size3":30}]
 }'
 ```
 
