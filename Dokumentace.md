@@ -256,13 +256,13 @@ _**Příklad návratových hodnot:**_
 
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
- **token**          | _string_ | Unikátní token objednávky
+ **tokens**          | _string_ | Unikátní token objednávky (v případě více tokenů je lze oddělit čárkou)
 
 ***
 _**Příklad volání:**_
 
 ```
-curl -v –X GET https://www.delibarry.com/api/getlabels?token=6t2h4ad6h1dt6shd1g5d2s3
+curl -v –X GET https://www.delibarry.com/api/getlabels?tokens=6t2h4ad6h1dt6shd1g5d2s3,as6d5fasdgas98dfds5
 ```
 
 #### Návratové hodnoty
