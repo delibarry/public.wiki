@@ -139,7 +139,7 @@ _**Příklad návratových hodnot:**_
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
  **operator_code** | _integer_ | ID požadovaného operátora
- **pickup_address_id** | _array_ | ID adresy odesílatele / svozového místa
+ **pickup_address_id** | _array_ | ID adresy odesílatele / svozového místa (pro jeho získání kontaktujte zákaznickou podporu)
  **recipient**          | _array_ | Příjemce - adresa (viz níže)
  **currency**          | _string_ | Kód měny
  discount         | _string_ | Kód slevového voucheru
