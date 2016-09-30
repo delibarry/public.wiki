@@ -269,17 +269,26 @@ curl -v –X GET https://www.delibarry.com/api/getlabels?tokens=6t2h4ad6h1dt6shd
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
  **url**          | _string_ | URL pro stažení štítku/štítků ve formátu PDF nebo ZIP
+ **summary**          | _array_ | seznam obsažených štítků podle volaných tokenů (0 - neexistuje štítek, 1 - existuje štítek)
+
 
 ***
 _**Příklad návratových hodnot:**_
 ```json
 {
- "url" : "https://www.delibarry.com/labels/intime_as654dfsd456f4s.pdf"
+ "url" : "https://www.delibarry.com/labels/intime_label_6541.pdf",
+ "summary": {
+    "c65b71cc3b1c399c2871079bab07399a": 1
+  }
 }
 ```
 ```json
 {
- "url" : "https://www.delibarry.com/labels/labels_as654dfsd456f4s.zip"
+ "url" : "https://www.delibarry.com/labels/labels_3b7ayc.zip",
+ "summary": {
+    "6t2h4ad6h1dt6shd1g5d2s3rtz": 1,
+    "as6d5fasdgas98dfds5zutr4tr": 1
+  }
 }
 ```
 
