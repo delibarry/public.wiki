@@ -194,17 +194,7 @@ curl -v –X POST https://www.delibarry.com/api/createshipment \
 -d '{
   "key" : "[your API key]", 
   "operator_code" : 14,
-  "sender":{
-    "firstname": "Jan",
-    "lastname": "Novák",
-    "address": "Dělnická 12",
-    "city": "Praha 7",
-    "postalcode": "170 00",
-    "country": "CZ",
-    "phone_prefix": "+420",
-    "phone": "123 456 789",
-    "email": "jan.novak@testmail.com"
-   },
+  "pickup_address_id" : 13,
   "recipient":{
     "firstname": "Jan",
     "lastname": "Novák",
@@ -236,7 +226,7 @@ curl -v –X POST https://www.delibarry.com/api/createshipment \
  ----------------------- |:-------------:|:--------------- 
  **responseCode**          | _integer_ | Kód stavu požadavku
  **message**          | _string_ | Zpráva o úspěšnosti
- **trackingNumber**   | _integer_ | Číslo objednávky
+ **orderId**   | _integer_ | Číslo objednávky
  **token**   | _string_ | Unikátní token objednávky
 
 ***
