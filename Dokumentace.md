@@ -252,33 +252,41 @@ _**Příklad návratových hodnot:**_
 _**Příklad volání:**_
 
 ```
-curl -v –X GET https://www.delibarry.com/api/getlabels?tokens=6t2h4ad6h1dt6shd1g5d2s3,as6d5fasdgas98dfds5
+curl -v –X GET https://www.delibarry.com/api/getlabels?tokens=d41d8cd98f00b204e9800998ecf8427e,912ec803b2ce49e4a541068d495ab570
 ```
 
 #### Návratové hodnoty
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
- **url**          | _string_ | URL pro stažení štítku/štítků ve formátu PDF nebo ZIP
- **summary**          | _array_ | seznam obsažených štítků podle volaných tokenů (0 - neexistuje štítek, 1 - existuje štítek)
+ **result**          | _array_ | pole s daty štítků
+ **not_found**          | _array_ | seznam nenalezených/nedostupných štítků
+
+> ### Result - pole s daty štítků
+> Položky jsou uváděny jako asociativní pole obsahující rozměry balíku, jeho hmotnost, obsah a hodnotu.
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ token          | _string_ | unikátní token objednávky
+ fileType          | _string_ | MIME typ souboru v položce content
+ content          | _base64_ | data štítku zakódována do Base64
+ _Poznámka 1:_ Štítky jsou standardně poskytovány ve formátu PDF.
 
 
 ***
 _**Příklad návratových hodnot:**_
 ```json
 {
- "url" : "https://www.delibarry.com/labels/intime_label_6541.pdf",
- "summary": {
-    "c65b71cc3b1c399c2871079bab07399a": 1
-  }
-}
-```
-```json
-{
- "url" : "https://www.delibarry.com/labels/labels_3b7ayc.zip",
- "summary": {
-    "6t2h4ad6h1dt6shd1g5d2s3rtz": 1,
-    "as6d5fasdgas98dfds5zutr4tr": 1
-  }
+  "result": [
+    {
+      "token": "0e9456d75a5e589eb50cc13af0712086",
+      "fileType": "application/pdf",
+      "content": "JVBERi0xLjMKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZwovT3V0bGluZXMgMiAwIFIKL1...iUlRU9GCg=="
+    }
+  ],
+  "not_found": [
+    "d41d8cd98f00b204e9800998ecf8427e",
+    "912ec803b2ce49e4a541068d495ab570"
+  ]
 }
 ```
 
