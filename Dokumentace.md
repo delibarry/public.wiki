@@ -262,8 +262,6 @@ curl -v –X GET https://www.delibarry.com/api/getlabels?tokens=d41d8cd98f00b204
  **not_found**          | _array_ | seznam nenalezených/nedostupných štítků
 
 > ### Result - pole s daty štítků
-> Položky jsou uváděny jako asociativní pole obsahující rozměry balíku, jeho hmotnost, obsah a hodnotu.
-
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
  token          | _string_ | unikátní token objednávky
