@@ -141,6 +141,7 @@ _**Příklad návratových hodnot:**_
  **operator_code** | _integer_ | ID požadovaného operátora
  **pickup_address_id** | _integer_ | ID adresy odesílatele / svozového místa (pro jeho získání kontaktujte zákaznickou podporu)
  **recipient**          | _array_ | Příjemce - adresa (viz níže)
+ sender          | _array_ | Odesílatel - adresa odesílatele na štítku (viz níže)
  **currency**          | _string_ | Kód měny
  discount         | _string_ | Kód slevového voucheru
  pickup_date          | _string_ | Preferované datum vyzvednutí, pokud není nastaveno, použije se nejbližší možné datum
@@ -153,7 +154,7 @@ _**Příklad návratových hodnot:**_
  **package** | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
 
 _Poznámka_:  
-**Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_** a **_GLS CZ_**    
+**Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_**, **_PPL_** a **GLS CZ**
 **Nastavení pojištění** - Hodnoty: **`0`**-nezahrnovat pojištění, **`1`**-zahrnout pojištění, výchozí:**`1`**  
 
 > ### Recipient - parametry adresy příjemce
@@ -170,6 +171,19 @@ _Poznámka_:
  **phone_prefix**          | _string_ | Telefonní předčíslí země/státu
  **phone**          | _string_ | Telefonní číslo
  **email**          | _string_ | E-mail
+
+> ### Sender - parametry adresy odesílatele uváděné na štítku zásilky **(nyní pouze pro PPL štítky)**
+> Položky jsou uváděny jako asociativní pole definující příjemce a jeho adresu
+
+ Položka                 | Typ           | Popis           
+ ----------------------- |:-------------:|:--------------- 
+ **firstname**          | _string_ | Jméno
+ **lastname**          | _string_ | Příjmení
+ **address**          | _string_ | Adresa a číslo popisné
+ **city**          | _string_ | Město
+ **postalcode**          | _string_ | Poštovní směrovací číslo
+ **country**          | _string_ | Země - kód země podle [ISO 3166-1 alpha-2]
+ company          | _string_ | Firma, společnost
 
 > ### Package - parametry položek zásilky
 > Položky jsou uváděny jako asociativní pole obsahující rozměry balíku, jeho hmotnost, obsah a hodnotu.
