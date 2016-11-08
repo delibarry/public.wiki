@@ -29,7 +29,7 @@ Položka | Typ | Popis
  **package** | _array_ | Seznam položek/balíků zásilky, obsahuje parametry balíku (viz níže)
 
 _Poznámka_:  
-**Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_** a **_GLS CZ_**    
+**Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_** a **_GLS CZ_** 
 **Nastavení pojištění** - Hodnoty: **`0`**-nezahrnovat pojištění, **`1`**-zahrnout pojištění, výchozí:**`1`**  
 
 
@@ -141,8 +141,8 @@ _**Příklad návratových hodnot:**_
  **operator_code** | _integer_ | ID požadovaného operátora
  **pickup_address_id** | _integer_ | ID adresy odesílatele / svozového místa (pro jeho získání kontaktujte zákaznickou podporu)
  **recipient**          | _array_ | Příjemce - adresa (viz níže)
- sender          | _array_ | Odesílatel - adresa odesílatele na štítku (viz níže)
  **currency**          | _string_ | Kód měny
+ sender          | _array_ | Odesílatel - adresa odesílatele na štítku (viz níže)
  discount         | _string_ | Kód slevového voucheru
  pickup_date          | _string_ | Preferované datum vyzvednutí, pokud není nastaveno, použije se nejbližší možné datum
  timezone          | _string_ | Časová zóna
@@ -155,6 +155,7 @@ _**Příklad návratových hodnot:**_
 
 _Poznámka_:  
 **Nastavení dobírky** - zasílání na dobírku je možné pouze pro přepravce **_InTime CZ_**, **_PPL_** a **GLS CZ**
+
 **Nastavení pojištění** - Hodnoty: **`0`**-nezahrnovat pojištění, **`1`**-zahrnout pojištění, výchozí:**`1`**  
 
 > ### Recipient - parametry adresy příjemce
