@@ -173,8 +173,9 @@ _Poznámka_:
  **phone**          | _string_ | Telefonní číslo
  **email**          | _string_ | E-mail
 
-> ### Sender - parametry adresy odesílatele uváděné na štítku zásilky **(nyní pouze pro PPL štítky)**
-> Položky jsou uváděny jako asociativní pole definující příjemce a jeho adresu
+> ### Sender - parametry adresy odesílatele 
+> Položky jsou uváděny jako asociativní pole definující odesílatele a jeho adresu uváděnou na štítku zásilky 
+**(nyní pouze pro PPL štítky)**
 
  Položka                 | Typ           | Popis           
  ----------------------- |:-------------:|:--------------- 
